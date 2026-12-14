@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | JV Data Analytics Solutions</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="images/jv-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .admin-brand-badge {
+      display: inline-block;
+      margin-left: 0.65rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--gray-100);
+      color: var(--navy-800);
+      vertical-align: middle;
+    }
+    .admin-login-wrap {
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 0;
+    }
+    .admin-login-card {
+      width: min(440px, 92%);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card strong {
+      display: block;
+      font-size: 1.75rem;
+      color: var(--navy-800);
+    }
+    .kpi-card span {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .admin-chart-box {
+      height: 240px;
+      position: relative;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      margin-top: 1rem;
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.admin-table th,
+    table.admin-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--gray-200);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.admin-table th {
+      background: var(--gray-50);
+      color: var(--navy-800);
+      font-weight: 700;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .filter-bar input,
+    .filter-bar select {
+      width: auto;
+      min-width: 170px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--gray-100);
+      color: var(--navy-800);
+    }
+    .status-approved,
+    .status-completed {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .status-rejected,
+    .status-spam {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .btn-xs {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+    .admin-section {
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid,
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div class="brand-group" style="display: flex; align-items: center;">
+        <a href="/" class="brand" aria-label="JV Data Analytics Solutions Home">
+          <img
+            src="images/jv-logo.png"
+            alt="JV Data Analytics Solutions Logo"
+            class="brand-logo-img"
+          />
+        </a>
+        <span class="admin-brand-badge">Admin Console</span>
+      </div>
+      <div class="card-actions" id="adminHeaderActions" style="display: none;">
+        <span id="adminIdentity" class="score-meta"></span>
+        <a href="/" class="btn btn-secondary btn-sm">Public Site</a>
+        <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login Gate -->
+    <section class="admin-login-wrap" id="loginSection">
+      <div class="card admin-login-card">
+        <h2>Administrator Sign In</h2>
+        <p class="score-meta">Authenticate to moderate reviews, manage inquiries, and update projects.</p>
+        <form id="loginForm" novalidate style="margin-top: 1.25rem;">
+          <div class="form-group">
+            <label for="adminUsername">Username or Email</label>
+            <input type="text" id="adminUsername" name="username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" name="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+          <div class="form-feedback" id="loginFeedback" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Protected Dashboard -->
+    <section id="dashboardSection" style="display: none; padding: 2.5rem 0 4rem;">
+      <div class="section-header">
+        <span class="section-tag">Dashboard Overview</span>
+        <h2>Operations & Analytics</h2>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="card kpi-card"><strong id="kpiTotalInquiries">0</strong><span>Total Inquiries</span></div>
+        <div class="card kpi-card"><strong id="kpiPendingInquiries">0</strong><span>Pending Inquiries</span></div>
+        <div class="card kpi-card"><strong id="kpiApprovedReviews">0</strong><span>Approved Reviews</span></div>
+        <div class="card kpi-card"><strong id="kpiPendingReviews">0</strong><span>Pending Reviews</span></div>
+        <div class="card kpi-card"><strong id="kpiAvgRating">0.0</strong><span>Average Customer Rating</span></div>
+        <div class="card kpi-card"><strong id="kpiTotalProjects">0</strong><span>Portfolio Projects</span></div>
+      </div>
+
+      <!-- Analytics Visualizations -->
+      <div class="charts-grid">
+        <div class="card">
+          <h3>Monthly Inquiries</h3>
+          <div class="admin-chart-box"><canvas id="chartMonthlyInquiries"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Service Demand</h3>
+          <div class="admin-chart-box"><canvas id="chartServiceDemand"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Review Rating Distribution</h3>
+          <div class="admin-chart-box"><canvas id="chartRatingDist"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Inquiry Conversion Status</h3>
+          <div class="admin-chart-box"><canvas id="chartInquiryStatus"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Review Moderation -->
+      <div class="admin-section" id="reviewModerationSection">
+        <h3>Review Moderation</h3>
+        <div class="filter-bar">
+          <input type="search" id="reviewSearchInput" placeholder="Search client or comment..." />
+          <select id="reviewStatusFilter">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <select id="reviewRatingFilter">
+            <option value="">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="applyReviewFilters">Filter</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminReviewsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inquiry Management -->
+      <div class="admin-section" id="inquiryManagementSection">
+        <h3>Consultation Inquiries</h3>
+        <div class="filter-bar">
+          <select id="inquiryStatusFilter">
+            <option value="">All Inquiry Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Completed">Completed</option>
+            <option value="Spam">Spam</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="applyInquiryFilter">Filter</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Client & Org</th>
+                <th>Contact</th>
+                <th>Service & Budget</th>
+                <th>Brief</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminInquiriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Portfolio Management -->
+      <div class="admin-section" id="portfolioManagementSection">
+        <h3>Portfolio & Project Management</h3>
+        <form class="card form-card" id="projectForm" style="margin-bottom: 1.5rem;">
+          <h4 id="projectFormHeading">Add New Project</h4>
+          <input type="hidden" id="editingProjectId" value="" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projTitle">Project Title *</label>
+              <input type="text" id="projTitle" required />
+            </div>
+            <div class="form-group">
+              <label for="projType">Project Type</label>
+              <select id="projType">
+                <option value="Demonstration Project">Demonstration Project</option>
+                <option value="Client Engagement">Client Engagement</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projTools">Tools Used *</label>
+              <input type="text" id="projTools" placeholder="e.g., Power BI, DAX, SQL" required />
+            </div>
+            <div class="form-group">
+              <label for="projRepo">GitHub / Portfolio URL</label>
+              <input type="url" id="projRepo" placeholder="https://github.com/..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="projProblem">Business Problem *</label>
+            <textarea id="projProblem" rows="2" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projDescription">Project Description</label>
+              <textarea id="projDescription" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="projFindings">Key Findings</label>
+              <textarea id="projFindings" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projImagePath">Image Path (or upload below)</label>
+              <input type="text" id="projImagePath" placeholder="images/projects/..." />
+            </div>
+            <div class="form-group">
+              <label for="projImageFile">Upload Project Screenshot</label>
+              <input type="file" id="projImageFile" accept=".png,.jpg,.jpeg,.webp" />
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="saveProjectBtn">Save Project</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelEditProjectBtn" style="display: none;">
+              Cancel Edit
+            </button>
+          </div>
+          <div class="form-feedback" id="projectFeedback" role="status"></div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Tools</th>
+                <th>Problem</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProjectsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contact Messages -->
+      <div class="admin-section" id="contactMessagesSection">
+        <h3>Contact Messages</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Sender</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="adminMessagesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

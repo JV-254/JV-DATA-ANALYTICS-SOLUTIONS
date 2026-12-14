@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JV Data Analytics Solutions | Data Analytics Services Kenya</title>
+  <meta
+    name="description"
+    content="JV Data Analytics Solutions provides data analytics services in Kenya, Power BI consultancy, Excel dashboard development, SQL data analysis, Python analytics, and business intelligence."
+  />
+  <meta
+    name="keywords"
+    content="Data Analytics Services Kenya, Power BI Consultancy Kenya, Business Data Analysis, Excel Dashboard Development, SQL Data Analysis, Business Intelligence Solutions Kenya"
+  />
+  <meta property="og:title" content="JV Data Analytics Solutions | Turning Data into Actionable Insights" />
+  <meta
+    property="og:description"
+    content="Professional data analytics, Power BI, SQL, Python, statistical analysis, and business intelligence consultancy in Kenya."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/jv-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "JV Data Analytics Solutions",
+      "description": "Turning Data into Actionable Insights. Data analytics, business intelligence, statistical analysis, Excel, SQL, and Python consultancy.",
+      "email": "njaugeorge42@gmail.com",
+      "telephone": "+254708795295",
+      "url": "https://jv-254.github.io/Portfolio/",
+      "areaServed": "KE"
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand" aria-label="JV Data Analytics Solutions Home">
+        <img
+          src="images/jv-logo.png"
+          alt="JV Data Analytics Solutions - Turning Data into actionable insights"
+          class="brand-logo-img"
+        />
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#consultation" class="btn btn-primary btn-sm">Request a Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">JV Data Analytics Solutions • Turning Data into Actionable Insights</p>
+          <h1>Transform Your Business Data Into Smarter Decisions.</h1>
+          <p class="hero-description">
+            At JV Data Analytics Solutions, we help businesses transform raw data into meaningful
+            insights through professional data analytics, visualization, statistical analysis and
+            business intelligence solutions.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-accent">Explore Our Services</a>
+            <a href="#consultation" class="btn btn-outline-light">Request a Consultation</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>6+</strong>
+              <span>Core Analytics Offerings</span>
+            </div>
+            <div>
+              <strong id="heroAvgRating">4.8/5</strong>
+              <span id="heroReviewCount">Verified Client Rating</span>
+            </div>
+            <div>
+              <strong>Kenya & Remote</strong>
+              <span>SMEs, Startups & Researchers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span><i class="fa-solid fa-chart-column"></i> Executive BI Snapshot</span>
+              <span class="badge-live">Live Analytics</span>
+            </div>
+            <p class="dashboard-caption">Sample Monthly Revenue & Query Throughput (Demo Visual)</p>
+            <div class="chart-box">
+              <canvas id="heroPreviewChart" aria-label="Sample analytics trend chart"></canvas>
+            </div>
+            <div class="dashboard-footer-stats">
+              <div class="mini-stat">
+                <span>Data Hygiene</span>
+                <strong>Validated</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Reporting</span>
+                <strong>Automated</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section section-light" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Us</span>
+          <h2>Practical Data Intelligence Built for Growth</h2>
+          <p>
+            Supporting businesses, organizations, and researchers across Kenya to improve operational
+            efficiency, understand customers, spot growth opportunities, and make confident strategic
+            decisions.
+          </p>
+        </div>
+
+        <div class="grid-3 about-pillars">
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Our Mission</h3>
+            <p>
+              Deliver accurate, accessible, and actionable data analytics and business intelligence
+              solutions that turn everyday operational records into measurable business value.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-eye"></i></div>
+            <h3>Our Vision</h3>
+            <p>
+              Be a trusted data analytics and business intelligence consultancy empowering
+              data-driven organizations across Kenya and beyond.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Core Values & Objectives</h3>
+            <ul class="clean-list">
+              <li>Integrity, accuracy & data confidentiality</li>
+              <li>Clarity over unnecessary complexity</li>
+              <li>Streamlining reporting & customer insight</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Services</span>
+          <h2>End-to-End Analytics & BI Capabilities</h2>
+          <p>
+            Select a service to view details or jump straight into a tailored consultation request.
+          </p>
+        </div>
+
+        <div class="grid-3 services-grid" id="servicesGrid">
+          <!-- Populated dynamically via script.js from structured service data -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Details Modal -->
+    <div
+      class="modal-backdrop"
+      id="serviceModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="serviceModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="serviceModalTitle">Service Details</h3>
+          <button type="button" class="icon-btn" id="closeServiceModal" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="serviceModalDescription"></p>
+          <h4>Key Deliverables & Capabilities</h4>
+          <ul id="serviceModalDeliverables" class="deliverable-list"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="closeServiceModalBtn">Close</button>
+          <a href="#consultation" class="btn btn-primary" id="modalRequestServiceBtn">Request Service</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio & Projects Section -->
+    <section class="section section-light" id="portfolio">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-tag">Portfolio & Projects</span>
+            <h2>Selected Analytics & BI Work</h2>
+            <p>
+              Demonstration and analytical builds showcasing practical workflows. Demonstration
+              projects are clearly labeled and use non-invented client outcomes.
+            </p>
+          </div>
+          <a
+            href="https://jv-254.github.io/Portfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-navy"
+          >
+            View Existing Portfolio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="grid-3 portfolio-grid" id="portfolioGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews & Rating System -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Client Reviews</span>
+          <h2>Verified Feedback & Ratings</h2>
+          <p>
+            Ratings and summaries are computed from approved client reviews. Newly submitted
+            reviews enter a pending queue prior to public display.
+          </p>
+        </div>
+
+        <div class="reviews-layout">
+          <!-- Rating Summary Column -->
+          <aside class="card rating-summary-card" aria-label="Rating summary">
+            <div class="rating-score-block">
+              <div class="score-number" id="averageRatingValue">0.0</div>
+              <div>
+                <div class="stars-display" id="averageStarsDisplay" aria-hidden="true"></div>
+                <p class="score-meta" id="totalApprovedText">Based on 0 approved reviews</p>
+              </div>
+            </div>
+
+            <div class="rating-breakdown" id="ratingBreakdown">
+              <!-- Populated via script.js for 5 down to 1 stars -->
+            </div>
+          </aside>
+
+          <!-- Submit Review Column -->
+          <div class="card review-form-card">
+            <h3>Leave a Client Review</h3>
+            <form id="reviewForm" novalidate>
+              <div class="form-group">
+                <label for="reviewerName">Client Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="reviewerName"
+                  name="client_name"
+                  placeholder="e.g., George Njau"
+                  maxlength="100"
+                  required
+                />
+                <small class="error-text" id="reviewerNameError"></small>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Star Rating <span class="req">*</span></span>
+                <div
+                  class="star-rating-input"
+                  id="starRatingInput"
+                  role="radiogroup"
+                  aria-label="Select a star rating from 1 to 5"
+                >
+                  <button type="button" class="star-btn" data-rating="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button>
+                  <span class="selected-rating-label" id="selectedRatingText">Select rating (0/5)</span>
+                </div>
+                <input type="hidden" id="ratingValue" name="rating" value="" />
+                <small class="error-text" id="ratingValueError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="reviewComment">
+                  Review Comment <span class="req">*</span>
+                  <span class="char-counter" id="reviewCharCount">0 / 600</span>
+                </label>
+                <textarea
+                  id="reviewComment"
+                  name="review_comment"
+                  rows="4"
+                  minlength="15"
+                  maxlength="600"
+                  placeholder="Share how our data analytics, dashboard, or reporting work helped your team..."
+                  required
+                ></textarea>
+                <small class="error-text" id="reviewCommentError"></small>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+              <div class="form-feedback" id="reviewFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Approved Reviews Grid -->
+        <div class="approved-reviews-wrapper">
+          <h3 class="subsection-title">Approved Client Testimonials</h3>
+          <div class="grid-3" id="approvedReviewsGrid">
+            <!-- Populated via script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request a Consultation Section -->
+    <section class="section section-light" id="consultation">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Request a Consultation</span>
+          <h2>Start Your Analytics Project</h2>
+          <p>
+            Tell us about your data goals, timelines, or reporting challenges. Every inquiry receives
+            a unique reference code.
+          </p>
+        </div>
+
+        <div class="consultation-grid">
+          <form class="card form-card" id="consultationForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultFullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="consultFullName" name="full_name" required />
+                <small class="error-text" id="consultFullNameError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="consultBusinessName">Business / Organization Name</label>
+                <input type="text" id="consultBusinessName" name="business_name" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="consultEmail" name="email" required />
+                <small class="error-text" id="consultEmailError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="consultPhone">Phone Number <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="consultPhone"
+                  name="phone"
+                  placeholder="+2547..."
+                  required
+                />
+                <small class="error-text" id="consultPhoneError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultService">Service Required <span class="req">*</span></label>
+                <select id="consultService" name="service_required" required>
+                  <option value="">-- Select a Service --</option>
+                  <option value="Excel Analytics">Excel Analytics</option>
+                  <option value="SQL Analytics">SQL Analytics</option>
+                  <option value="Power BI">Power BI</option>
+                  <option value="Python Analytics">Python Analytics</option>
+                  <option value="Statistical Analysis">Statistical Analysis</option>
+                  <option value="Data Analytics Consultancy">Data Analytics Consultancy</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error-text" id="consultServiceError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="consultBudget">Project Budget (Optional)</label>
+                <input
+                  type="text"
+                  id="consultBudget"
+                  name="project_budget"
+                  placeholder="e.g., KES 25,000 - 50,000"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="consultContactMethod">Preferred Contact Method <span class="req">*</span></label>
+              <select id="consultContactMethod" name="preferred_contact_method" required>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Email">Email</option>
+                <option value="Phone Call">Phone Call</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="consultDescription">Project Description <span class="req">*</span></label>
+              <textarea
+                id="consultDescription"
+                name="project_description"
+                rows="4"
+                placeholder="Describe your current data sources, goals, and expected outcomes..."
+                required
+              ></textarea>
+              <small class="error-text" id="consultDescriptionError"></small>
+            </div>
+
+            <div class="form-actions-inline">
+              <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+              <a
+                href="https://wa.me/254708795295?text=Hello%20JV%20Data%20Analytics%20Solutions%2C%20I%20would%20like%20to%20request%20a%20consultation."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+              </a>
+            </div>
+
+            <div class="form-feedback" id="consultationFeedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="card consult-aside">
+            <h3>Direct Consultation Channels</h3>
+            <p>
+              Prefer a quick scoping chat before submitting a full brief? Reach us directly via phone,
+              email, or WhatsApp.
+            </p>
+            <ul class="contact-detail-list">
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:njaugeorge42@gmail.com">njaugeorge42@gmail.com</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-brands fa-whatsapp"></i>
+                <div>
+                  <strong>Phone / WhatsApp</strong>
+                  <a href="tel:+254708795295">+254708795295</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-briefcase"></i>
+                <div>
+                  <strong>Portfolio</strong>
+                  <a
+                    href="https://jv-254.github.io/Portfolio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    jv-254.github.io/Portfolio
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contact Us</span>
+          <h2>Get in Touch with JV Data Analytics Solutions</h2>
+          <p>Questions, partnerships, or general messages are welcome.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-info-card">
+            <h3>Business Details</h3>
+            <p class="business-motto">“Turning Data into Actionable Insights.”</p>
+            <ul class="contact-detail-list">
+              <li>
+                <i class="fa-solid fa-building"></i>
+                <div>
+                  <strong>Company Name</strong>
+                  <span>JV Data Analytics Solutions</span>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:njaugeorge42@gmail.com">njaugeorge42@gmail.com</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <strong>Phone & WhatsApp</strong>
+                  <a href="tel:+254708795295">+254708795295</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-globe"></i>
+                <div>
+                  <strong>Portfolio</strong>
+                  <a
+                    href="https://jv-254.github.io/Portfolio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    https://jv-254.github.io/Portfolio/
+                  </a>
+                </div>
+              </li>
+            </ul>
+
+            <div class="social-links" aria-label="Social media links">
+              <a href="https://www.linkedin.com/in/jvtech254/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BqxM2qIW5QKSDxn22wCArTA%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.instagram.com/jv_data_analytics_solutions?evlk=MTNjZzBrZXhwMzNtcQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://www.tiktok.com/@jv.data.analytics?_r=1&_t=ZS-9CDZFwT3bNs" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="https://wa.me/254708795295" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+
+          <form class="card form-card" id="contactForm" novalidate>
+            <h3>Send a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name <span class="req">*</span></label>
+                <input type="text" id="contactName" name="full_name" required />
+                <small class="error-text" id="contactNameError"></small>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="contactEmail" name="email" required />
+                <small class="error-text" id="contactEmailError"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject <span class="req">*</span></label>
+              <input type="text" id="contactSubject" name="subject" required />
+              <small class="error-text" id="contactSubjectError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message <span class="req">*</span></label>
+              <textarea id="contactMessage" name="message" rows="4" required></textarea>
+              <small class="error-text" id="contactMessageError"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img
+          src="images/jv-logo.png"
+          alt="JV Data Analytics Solutions Logo"
+          class="footer-logo-img"
+        />
+        <p>Turning Data into Actionable Insights.</p>
+        <p class="footer-copy">© <span id="currentYear"></span> JV Data Analytics Solutions. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#reviews">Client Reviews</a></li>
+          <li><a href="#consultation">Request a Consultation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:njaugeorge42@gmail.com">njaugeorge42@gmail.com</a></li>
+          <li><a href="tel:+254708795295">+254708795295</a></li>
+          <li>
+            <a href="https://jv-254.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">
+              Portfolio
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
