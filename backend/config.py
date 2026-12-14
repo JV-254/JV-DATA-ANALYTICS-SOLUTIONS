@@ -6,19 +6,21 @@ from dotenv import load_dotenv
 load_dotenv()
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATABASE_URI = os.getenv(
+    "DATABASE_URL",
+    "mysql+pymysql://root:password@localhost:3306/jv_analytics_db",
+)
 
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-change-this-in-production")
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        "DATABASE_URL",
-        "mysql+pymysql://root:password@localhost:3306/jv_analytics_db",
-    )
+    SQLALCHEMY_DATABASE_URI = DATABASE_URI
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_ENGINE_OPTIONS = {
-        "pool_pre_ping": True,
-        "pool_recycle": 280,
-    }
+    SQLALCHEMY_ENGINE_OPTIONS = (
+        {"pool_pre_ping": True, "pool_recycle": 280}
+        if DATABASE_URI.startswith(("mysql", "postgresql"))
+        else {"pool_pre_ping": True}
+    )
 
     # File upload settings
     UPLOAD_FOLDER = os.getenv(
